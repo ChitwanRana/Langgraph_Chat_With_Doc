@@ -1,0 +1,9 @@
+langgraph
+langchain
+langchain-community
+langchain-groq
+faiss-cpu
+PyMuPDF
+tiktoken
+flask
+sentence-transformers
