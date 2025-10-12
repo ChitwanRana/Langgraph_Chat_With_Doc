@@ -1,49 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Smart PDF QA Chatbot</title>
-  <style>
-    body { font-family: Arial; background: #f3f3f3; margin: 30px; }
-    #chat { width: 60%; margin: auto; background: white; padding: 20px; border-radius: 10px; }
-    .message { margin: 10px 0; }
-    .user { color: blue; }
-    .bot { color: green; }
-  </style>
+    <title>Chat with PDF</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <div id="chat">
-    <h2>📄 Smart PDF Chatbot</h2>
-    {% if not uploaded %}
-    <form action="/" method="post" enctype="multipart/form-data">
-      <input type="file" name="pdf" accept="application/pdf" required>
-      <button type="submit">Upload PDF</button>
-    </form>
-    {% else %}
-    <div id="messages">
-      {% for chat in chat_history %}
-        <div class='message user'>You: {{ chat.user }}</div>
-        <div class='message bot'>Bot: {{ chat.bot }}</div>
-      {% endfor %}
-    </div>
-    <input type="text" id="input" placeholder="Ask a question, or say 'Summarize section 2', or 'Generate MCQs'..." />
-    <button onclick="send()">Send</button>
-    {% endif %}
-  </div>
+<div class="chat-container">
+    <h2>💬 Chat with your PDF</h2>
+    <div id="chat-box"></div>
+    <input type="text" id="user-input" placeholder="Ask anything..." />
+    <button onclick="sendMessage()">Send</button>
+</div>
 
-  <script>
-    async function send() {
-      const msg = document.getElementById('input').value;
-      document.getElementById('messages').innerHTML += `<div class='message user'>You: ${msg}</div>`;
-      document.getElementById('input').value = '';
-      const res = await fetch('/chat', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({message: msg})
-      });
-      const data = await res.json();
-      document.getElementById('messages').innerHTML += `<div class='message bot'>Bot: ${data.response}</div>`;
-    }
-  </script>
+<script>
+async function sendMessage() {
+    const input = document.getElementById("user-input");
+    const message = input.value.trim();
+    if (!message) return;
+
+    const chatBox = document.getElementById("chat-box");
+    chatBox.innerHTML += `<div class='user-msg'>You: ${message}</div>`;
+    input.value = "";
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message})
+    });
+    const data = await response.json();
+    chatBox.innerHTML += `<div class='bot-msg'>🤖: ${data.answer}</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
 </body>
 </html>

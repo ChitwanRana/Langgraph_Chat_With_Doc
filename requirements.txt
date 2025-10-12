@@ -1,9 +1,13 @@
+Flask
 langgraph
 langchain
+langchain-core
 langchain-community
-langchain-groq
 faiss-cpu
+pytesseract
+pdf2image
+Pillow
+fitz
 PyMuPDF
-tiktoken
-flask
-sentence-transformers
+python-dotenv
+openai

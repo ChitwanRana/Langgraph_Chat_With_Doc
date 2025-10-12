@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart PDF Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Smart PDF Chat App</h1>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <label>Select one or more PDFs:</label><br>
+            <input type="file" name="pdfs" multiple required>
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+</body>
+</html>
